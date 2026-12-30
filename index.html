@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153b2d">
+<meta name="description" content="O’Reilly & Co. — January 1, 2027, at 7 AM Eastern.">
+<meta property="og:title" content="O’Reilly & Co. — Coming soon">
+<meta property="og:description" content="A new chapter. January 1, 2027, at 7 AM Eastern.">
+<link rel="canonical" href="https://oreilly-and.co/">
+<title>O’Reilly &amp; Co. — Coming soon</title>
+<style>
+:root{color-scheme:light;--cream:#f8f5eb;--green:#153b2d;--gold:#aa894c;--line:#c7b68e}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--cream);color:var(--green)}
+body{font-family:Georgia,'Times New Roman',serif}
+.shell{width:min(1440px,100%);margin:auto;min-height:100svh;display:flex;flex-direction:column;padding:0 clamp(20px,5vw,76px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:20px}
+header{min-height:88px;border-bottom:1px solid var(--line)}
+.wordmark{font:normal 400 clamp(22px,3vw,30px)/1.2 Georgia,serif;letter-spacing:normal;white-space:nowrap}
+.small{font:600 11px/1.45 Georgia,'Times New Roman',serif;letter-spacing:.15em;text-transform:uppercase}
+main{flex:1;display:grid;place-items:center;padding:clamp(20px,4vw,56px) 0}
+.hero{position:relative;width:100%;min-height:min(630px,72svh);display:grid;place-items:center;text-align:center;overflow:hidden;background:var(--green);color:var(--cream);padding:clamp(44px,8vw,96px) clamp(22px,5vw,64px)}
+.hero::before{content:"";position:absolute;inset:13px;border:1px solid #aa894c88;pointer-events:none}
+.content{position:relative;max-width:780px;width:100%}
+.monogram{display:block;width:clamp(94px,13vw,148px);height:auto;margin:0 auto 22px}
+.eyebrow{color:#ddc793;margin:0 0 18px}
+h1{font-size:clamp(42px,7.2vw,88px);line-height:1.03;letter-spacing:-.047em;font-weight:normal;margin:0}
+.rule{height:1px;background:#c8a96d;width:58px;margin:28px auto}
+.date{margin:0;font-size:clamp(16px,2.1vw,22px);line-height:1.4}
+.countdown{max-width:465px;margin:30px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.unit{padding:13px 0;border-top:1px solid #bfa56f80}
+.digit{display:block;color:#f8f5eb;font:normal clamp(26px,5vw,43px)/1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.unit .small{display:block;color:#ddc793;font-size:10px;margin-top:10px;letter-spacing:.09em}
+#launch-note{font-size:18px;line-height:1.5;margin:25px 0 0}
+[hidden]{display:none!important}
+footer{min-height:76px;border-top:1px solid var(--line);font-size:13px}
+footer span:last-child{text-align:right}
+@media(max-width:520px){header{min-height:70px;gap:10px}.small{font-size:10px;letter-spacing:.09em}.hero{min-height:540px}.hero::before{inset:9px}.countdown{gap:8px}.unit .small{font-size:9px}.rule{margin:23px auto}footer{min-height:64px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><span class="wordmark">O’Reilly &amp; Co.</span><span class="small">Coming soon</span></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div class="content">
+<img class="monogram" src="O%E2%80%99Reilly%20%26%20Co.%20Heritage%20Monogram.png" alt="O’Reilly &amp; Co. Heritage Monogram" onerror="this.hidden=true">
+<p class="small eyebrow">O’Reilly &amp; Co.</p>
+<h1 id="headline">A new chapter.</h1>
+<div class="rule" aria-hidden="true"></div>
+<p class="date"><time datetime="2027-01-01T07:00:00-05:00">January 1, 2027 · 7 AM ET</time></p>
+<div class="countdown" id="countdown" role="timer" aria-label="Time until announcement">
+<div class="unit"><span class="digit" id="days">—</span><span class="small">Days</span></div>
+<div class="unit"><span class="digit" id="hours">—</span><span class="small">Hours</span></div>
+<div class="unit"><span class="digit" id="minutes">—</span><span class="small">Minutes</span></div>
+<div class="unit"><span class="digit" id="seconds">—</span><span class="small">Seconds</span></div>
+</div>
+<p id="launch-note" hidden>The announcement is scheduled for today.</p>
+<noscript><p>The announcement is scheduled for January 1 at 7 AM Eastern.</p></noscript>
+</div>
+</section>
+</main>
+<footer><span>Established October 2026</span><span>Athens, Georgia</span></footer>
+</div>
+<script>
+(() => {
+  const target = Date.parse('2027-01-01T07:00:00-05:00');
+  const clock = document.getElementById('countdown');
+  const fields = ['days','hours','minutes','seconds'].map(id => document.getElementById(id));
+  let timer;
+  function tick() {
+    clearTimeout(timer);
+    const remaining = target - Date.now();
+    if (remaining <= 0) {
+      clock.hidden = true;
+      document.getElementById('launch-note').hidden = false;
+      return;
+    }
+    const s = Math.ceil(remaining / 1000);
+    const numbers = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+    numbers.forEach((n,i) => fields[i].textContent = String(n).padStart(2,'0'));
+    timer = setTimeout(tick, remaining % 1000 || 1000);
+  }
+  document.addEventListener('visibilitychange', tick);
+  tick();
+})();
+</script>
+</body>
+</html>
