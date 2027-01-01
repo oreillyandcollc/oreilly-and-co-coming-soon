@@ -197,7 +197,25 @@ function links(entries){
 panel.onclick=e=>{if(e.target===panel)panel.close()}
 
 // Published releases only. Add {slug:"short-name",date:"YYYY-MM-DD",title:"Headline",paragraphs:["First paragraph"]} and redeploy.
-const pressReleases=[];
+const pressReleases=[{
+ slug:'one-company-three-ventures-a-shared-purpose',date:'2027-01-01',
+ title:'One company. Three ventures. A shared purpose.',
+ pdf:'OReilly-Co-2027-Flyer.pdf',
+ paragraphs:[
+ 'Independence should not come at the expense of opportunity.',
+ ['01 · Small business','Optimal Reasoning Engine & System (ORES)'],
+ 'ORES aims to make business intelligence and automation affordable for small and medium-sized businesses so owners can see how their operations are performing.',
+ ['02 · Education','Sproutellect'],
+ 'Jack O’Reilly and Cole Pierce co-founded Sproutellect to give students affordable ways to study course material while respecting academic integrity and educators’ roles.',
+ ['03 · Independent music','To The Trumpets'],
+ 'Fans in Athens and Atlanta will be able to find live shows for free, without ads or paid placement. The team plans to reach more college towns throughout 2027.',
+ ['Looking ahead'],
+ 'ORES, Sproutellect and To The Trumpets all fall under O’Reilly & Co. Its proprietary AI agent kernels support research and development. Through 2030 and beyond, demand, available resources and its ability to serve each community will guide expansion.',
+ ['Media inquiries','Joey Graham & Bowen Yarborough'],
+ 'mgmt.oreillyandco.llc@gmail.com','bowen.yarbrough.25@gmail.com',
+ ['General inquiries','Jack O’Reilly'],'jack.oreillyandco.llc@gmail.com'
+ ]
+}];
 function showPress(slug){
  const sorted=pressReleases.slice().sort((a,b)=>b.date.localeCompare(a.date));
  const item=sorted.find(r=>r.slug===slug);
@@ -206,8 +224,15 @@ function showPress(slug){
  const add=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;copy.append(el);return el};
  if(item){
    copy.querySelector('h2').textContent=item.title;
-   add('small',dateOf(item));
-   item.paragraphs.forEach(p=>add('p',p));
+   copy.querySelector('h2').style.fontSize='clamp(26px,7vw,38px)';
+   add('small',dateOf(item)+' · 7:00 a.m. ET · Athens, GA');
+   const pdf=add('a','Open original release (PDF) ↗');
+   pdf.href=item.pdf;pdf.target='_blank';pdf.rel='noopener';
+   item.paragraphs.forEach(p=>{
+     if(Array.isArray(p)){add('small',p[0].toUpperCase());if(p[1])add('h3',p[1]);}
+     else if(p.endsWith('@gmail.com')){const a=add('a',p);a.href='mailto:'+p;a.style.overflowWrap='anywhere';}
+     else add('p',p);
+   });
    links([['← All press releases',()=>showPress()]]);
  }else{
    if(!sorted.length)add('p','No press releases have been published yet.');
